@@ -68,7 +68,13 @@ const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
 const days = (d) => (d ? Math.round((new Date(d + "T00:00:00") - today()) / 864e5) : null);
 const hour = () => new Date().getHours();
 const phase = () => (hour() < 12 ? "vormittag" : hour() < 16 ? "mittag" : "abend");
-const todayKey = () => new Date().toISOString().slice(0, 10);
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const todayKey = () => ymd(new Date());
+const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+const nextMonday = () => { const d = new Date(); d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7)); return ymd(d); };
+// Zurückgestellt: „ab“ liegt in der Zukunft
+const deferred = (t) => !!t.ab && t.ab.slice(0, 10) > todayKey();
+const fmtDay = (iso) => new Date(iso.slice(0, 10) + "T12:00:00").toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
 const energy = () => { const e = store.get("energy", null); return e && e.day === todayKey() ? e.level : null; };
 const auftragOf = (t) => S.auftraege.find((a) => a.id === t.auftrag);
 
@@ -95,7 +101,7 @@ function label(t) {
   if (t.art === "bm" || (t.v || 0) >= 3) return "Hebel";
   return "Als Nächstes";
 }
-const ranked = () => S.aufgaben.filter((t) => !S.skip.has(t.id)).sort((a, b) => score(b) - score(a));
+const ranked = () => S.aufgaben.filter((t) => !S.skip.has(t.id) && !deferred(t)).sort((a, b) => score(b) - score(a));
 function context(t) {
   const a = auftragOf(t), d = days(t.due || a?.due), bits = [];
   if (a) bits.push(a.kunde || a.name); else if (t.art === "bm") bits.push("Hinter den Kulissen");
@@ -211,6 +217,7 @@ function vJetzt() {
     ${next.length ? `<button class="link" data-more>${S.showMore ? "Weniger zeigen" : `Danach heute noch ${next.length} ${next.length === 1 ? "Ding" : "Dinge"}`}</button>` : `<span class="small muted">Danach ist für heute Schluss.</span>`}
     <span class="small" style="color:var(--m400);font-weight:700">${S.starts} ${S.starts === 1 ? "Start" : "Starts"} diese Woche</span>
   </div>
+  ${(() => { const d = S.aufgaben.filter(deferred).length; return d ? `<p class="small muted">${d === 1 ? "1 Aufgabe ist zurückgestellt und kommt" : d + " Aufgaben sind zurückgestellt und kommen"} an ihrem Tag wieder.</p>` : ""; })()}
   ${S.showMore ? `<div class="list">${next.map((n) => `<a class="item" href="#aufgabe/${esc(n.id)}"><div class="top"><span class="t">${esc(n.titel)}</span><span class="small muted">${esc(label(n))}</span></div><span class="small muted">${esc(context(n))}</span></a>`).join("")}</div>` : ""}
   <a class="link mt" href="#neu" style="display:inline-flex;align-items:center;text-decoration:none">+ Neue Aufgabe</a>`;
 }
@@ -421,6 +428,7 @@ function vAufgabe(id, params) {
   const orders = S.auftraege.filter((a) => (a.phase || 0) <= 5);
   return `<button class="link" data-back>← Zurück</button>
   <div class="head mt"><div class="eyebrow">${isNew ? "Neu" : "Aufgabe"}</div><h1>${isNew ? "Neue Aufgabe" : esc(t.titel)}<span class="dot">.</span></h1></div>
+  ${!isNew && deferred(t) ? `<div class="step"><span class="eyebrow plain">Zurückgestellt</span><p>Kommt ${esc(fmtDay(t.ab))} wieder in „Jetzt“.</p><button class="link" data-unab="${esc(t.id)}">Jetzt wieder aktiv</button></div>` : ""}
   ${isNew ? "" : `${stepsBlock(t, { edit: true })}${commentBlock(t, 50)}<h3 class="mt2">Details</h3>`}
   <form id="taskForm">
     <label for="tTitel">Was ist zu tun?</label><input id="tTitel" value="${esc(t.titel)}" required>
@@ -456,7 +464,7 @@ async function render() {
     try { await load(); } catch (e) { main.innerHTML = `<p class="muted">${esc(e.message)}</p><button class="btn mt" onclick="location.reload()">Neu laden</button>`; return; }
   }
   let name = r.name;
-  if (!name || name === "login") name = !energy() && hour() < 14 ? "checkin" : "jetzt";
+  if (!name || name === "login" || name === "jetzt") name = !energy() && hour() < 14 ? "checkin" : "jetzt";
   const views = {
     checkin: () => vCheckin(), jetzt: () => vJetzt(), fokus: () => vFokus(r.arg), eingang: () => vEingang(),
     auftraege: () => vAuftraege(r.arg), auftrag: () => vAuftrag(r.arg), "neuer-auftrag": () => vAuftrag("", r.params), zahlen: () => vZahlen(),
@@ -507,28 +515,37 @@ async function doneTask(id) {
 
 function laterSheet(t) {
   const ov = document.createElement("div"), oft = (t.post || 0) >= 2;
+  const wd = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("de-DE", { weekday: "long" });
   ov.className = "overlay";
   ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lsH"><h3 id="lsH">Nicht jetzt<span class="dot">.</span></h3>
-  <p class="muted">${oft ? `Schon ${t.post}× verschoben. ` : ""}Warum nicht? Claude passt die Aufgabe beim nächsten Lauf daran an.</p>
-  <textarea id="lsGrund" rows="3" placeholder="Z. B. „Warte noch auf die USt-IdNr. vom BZSt, danach Brief mit korrigierten Rechnungen an Simplon“"></textarea>
-  <button class="btn" data-ls="anyway">Verschieben</button>
-  ${oft ? `<button class="btn ghost" data-ls="small">Kleiner machen</button><button class="btn ghost" data-ls="drop">Bewusst streichen</button>` : ""}
+  <p class="muted">${oft ? `Schon ${t.post}× verschoben. ` : ""}Wann soll sie wiederkommen?</p>
+  <div class="stack">
+    <button class="btn ghost" data-ls="later">Später heute</button>
+    <button class="btn" data-ls="ab" data-ab="${addDays(1)}">Morgen (${wd(addDays(1))})</button>
+    <button class="btn ghost" data-ls="ab" data-ab="${nextMonday()}">Nächste Woche (Montag)</button>
+    <label for="lsDate" class="small">Oder ab Datum</label><div class="two"><input id="lsDate" type="date" min="${addDays(1)}"><button class="btn ghost" data-ls="date">Ab dann</button></div>
+  </div>
+  <label for="lsGrund" class="mt">Warum? (optional, Claude passt die Aufgabe daran an)</label>
+  <textarea id="lsGrund" rows="2" placeholder="Z. B. „Warte noch auf die USt-IdNr. von Simplon“"></textarea>
+  ${oft ? `<div class="two mt"><button class="btn ghost" data-ls="small">Kleiner machen</button><button class="btn ghost" data-ls="drop">Bewusst streichen</button></div>` : ""}
   <button class="link" data-ls="close">Abbrechen</button></div>`;
   document.body.appendChild(ov);
-  ov.querySelector("#lsGrund").focus();
   ov.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-ls]"); if (!b && e.target !== ov) return;
-    const k = b ? b.dataset.ls : "close", grund = ov.querySelector("#lsGrund").value.trim(); ov.remove();
-    if (k === "small") location.hash = `#aufgabe/${t.id}`;
-    if (k === "drop") { await update("aufgaben", t.id, { status: "gestrichen" }); S.aufgaben = S.aufgaben.filter((x) => x.id !== t.id); render(); }
-    if (k === "anyway") {
-      // Mit Grund zählt es nicht als Aufschieben, sondern als Information für Claude.
-      const data = grund ? { kommentare: [...commentsOf(t), { id: Date.now().toString(36), text: grund, at: new Date().toISOString(), von: "niklas", offen: true, art: "nicht_jetzt" }] } : { "post+": 1 };
-      try { const rec = await update("aufgaben", t.id, data); patchLocal("aufgaben", rec); } catch (err) { toast(err.message); }
-      S.skip.add(t.id); logEvent(grund ? "kommentar" : "spaeter", t.id, grund.slice(0, 200));
-      if (grund) toast("Grund gespeichert. Claude passt die Aufgabe an.");
-      render();
-    }
+    const k = b ? b.dataset.ls : "close", grund = ov.querySelector("#lsGrund").value.trim();
+    let ab = k === "ab" ? b.dataset.ab : k === "date" ? ov.querySelector("#lsDate").value : "";
+    if (k === "date" && !ab) { ov.querySelector("#lsDate").focus(); return; }
+    ov.remove();
+    if (k === "close") return;
+    if (k === "small") { location.hash = `#aufgabe/${t.id}`; return; }
+    if (k === "drop") { await update("aufgaben", t.id, { status: "gestrichen" }); S.aufgaben = S.aufgaben.filter((x) => x.id !== t.id); render(); return; }
+    // Mit Grund zählt es nicht als Aufschieben, sondern als Information für Claude.
+    const data = grund ? { kommentare: [...commentsOf(t), { id: Date.now().toString(36), text: grund, at: new Date().toISOString(), von: "niklas", offen: true, art: "nicht_jetzt" }] } : { "post+": 1 };
+    if (ab) data.ab = ab + " 00:00:00.000Z";
+    try { const rec = await update("aufgaben", t.id, data); patchLocal("aufgaben", rec); } catch (err) { toast(err.message); }
+    S.skip.add(t.id); logEvent(grund ? "kommentar" : "spaeter", t.id, (ab ? "ab " + ab + " " : "") + grund.slice(0, 180));
+    toast(ab ? `Kommt ${fmtDay(ab)} wieder.` : "Für heute später.");
+    render();
   });
 }
 
@@ -574,7 +591,7 @@ document.addEventListener("click", async (e) => {
   const b = e.target.closest("button, [data-energy]"); if (!b) return;
   const d = b.dataset;
   if (d.energy) { $$("[data-energy]").forEach((x) => x.setAttribute("aria-checked", String(x === b))); store.set("energy", { day: todayKey(), level: d.energy }); return; }
-  if ("goEnergy" in d) { if (!energy()) store.set("energy", { day: todayKey(), level: "hoch" }); logEvent("checkin", "", energy()); location.hash = "#jetzt"; return; }
+  if ("goEnergy" in d) { if (!energy()) store.set("energy", { day: todayKey(), level: "hoch" }); logEvent("checkin", "", energy()); if (route().name === "jetzt") render(); else location.hash = "#jetzt"; return; }
   if ("more" in d) { S.showMore = !S.showMore; render(); return; }
   if ("resetSkip" in d) { S.skip.clear(); render(); return; }
   if (d.tab) { S.showMore = false; location.hash = d.tab === "aktiv" ? "#auftraege" : `#auftraege/${d.tab}`; return; }
@@ -594,6 +611,7 @@ document.addEventListener("click", async (e) => {
     }
     const f = $("#stepForm"); f.hidden = false; $("#nextStep").focus(); return;
   }
+  if (d.unab) { try { const rec = await update("aufgaben", d.unab, { ab: "" }); patchLocal("aufgaben", rec); toast("Wieder aktiv."); } catch (err) { toast(err.message); } render(); return; }
   if (d.done) { await doneTask(d.done); location.hash = "#jetzt"; render(); return; }
   if (d.strike) { await update("aufgaben", d.strike, { status: "gestrichen" }); S.aufgaben = S.aufgaben.filter((t) => t.id !== d.strike); location.hash = "#jetzt"; return; }
   if (d.inbox) { inbox(d.id, d.inbox === "take"); return; }
