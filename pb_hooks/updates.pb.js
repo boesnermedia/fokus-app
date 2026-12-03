@@ -3,7 +3,8 @@
 // Jedes Update wird genau einmal übernommen (Ereignis typ=import, info="update-<id>").
 // Format je Projekt:
 //   { mt | nr | name: Zuordnung, neu: true (anlegen, falls nicht gefunden), typ,
-//     set: { Felder des Projekts },
+//     set: { Felder des Projekts }, notiz_add: "Text, der an die Notiz angehängt wird",
+//     erledigen: [ "Titel offener Aufgaben, die abgehakt werden" ],
 //     next: { titel, step, w, v, s, r, due, ab }    → offene Hauptaufgabe aktualisieren oder anlegen
 //     aufgaben: [ { titel, step, w, v, s, r, due, ab } ] → zusätzlich anlegen, falls nicht schon offen }
 cronAdd("fokus_updates", "* * * * *", () => {
@@ -42,6 +43,11 @@ cronAdd("fokus_updates", "* * * * *", () => {
           }
           const s = p.set || {};
           for (const k of Object.keys(s)) rec.set(k, s[k]);
+          // Notiz ergänzen statt ersetzen
+          if (p.notiz_add) {
+            const alt = rec.getString("notiz");
+            if (alt.indexOf(p.notiz_add) < 0) rec.set("notiz", alt ? alt + "\n" + p.notiz_add : p.notiz_add);
+          }
           tx.save(rec);
 
           const art = rec.getString("typ") === "hintergrund" ? "bm" : "kunde";
@@ -55,6 +61,13 @@ cronAdd("fokus_updates", "* * * * *", () => {
             t.set("owner", o); t.set("status", "offen"); t.set("post", 0); t.set("starts", 0); t.set("quelle", "manuell");
             return t;
           };
+
+          // Offene Aufgaben dieses Projekts mit diesen Titeln abhaken
+          for (const ti of p.erledigen || []) {
+            for (const t of tx.findRecordsByFilter("aufgaben", "owner = {:o} && auftrag = {:a} && titel = {:ti} && status = 'offen'", "", 20, 0, { o, a: rec.id, ti })) {
+              t.set("status", "erledigt"); tx.save(t);
+            }
+          }
 
           if (p.next) {
             let t = one("aufgaben", "owner = {:o} && auftrag = {:a} && status = 'offen' && quelle != 'prozess' && quelle != 'routine'", { o, a: rec.id });

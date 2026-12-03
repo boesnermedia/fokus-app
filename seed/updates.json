@@ -10,7 +10,14 @@
       "stand": "Rohschnitt Aufnahme 2 mit Selina Stihl am 01.12. an Axel Klumpp. Erstes Feedback da: 3 Kommentare von Axel in Frame.io (01.12.). Rechnung (3.260 € netto auf Bestellung 4400049173) an invoice@stihl.de erst nach Abnahme, so mit Dominic Priesmann abgestimmt (01.12.).",
       "wartet": ""
      },
-     "next": { "titel": "Axels Kommentare einarbeiten", "step": "Frame.io öffnen und Axels 3 Kommentare zum Rohschnitt Selina Stihl durchgehen", "w": 2, "v": 2, "s": "M", "r": 1 }
+     "next": {
+      "titel": "Axels Kommentare einarbeiten",
+      "step": "Frame.io öffnen und Axels 3 Kommentare zum Rohschnitt Selina Stihl durchgehen",
+      "w": 2,
+      "v": 2,
+      "s": "M",
+      "r": 1
+     }
     },
     {
      "nr": "A2026051",
@@ -19,7 +26,14 @@
       "stand": "Erster Schnitt am 01.12. an Antje Raecke und Ines Wotsch. Pulse-Logo (PPT) von Ines erhalten, kommt in die nächste Version. Rückfrage zur Bauchbinde an Ines geschickt (Maika: „Moderatorin“ passt nicht).",
       "wartet": "Feedback zum ersten Schnitt"
      },
-     "next": { "titel": "Feedback zum ersten Schnitt abwarten, dann Korrekturschleife", "step": "Frame.io und Postfach prüfen, ob Feedback von Antje und Ines da ist", "w": 1, "v": 2, "s": "S", "r": 1 }
+     "next": {
+      "titel": "Feedback zum ersten Schnitt abwarten, dann Korrekturschleife",
+      "step": "Frame.io und Postfach prüfen, ob Feedback von Antje und Ines da ist",
+      "w": 1,
+      "v": 2,
+      "s": "S",
+      "r": 1
+     }
     },
     {
      "nr": "A2026048",
@@ -28,9 +42,25 @@
       "stand": "Intro freigegeben (27.11.). EN-Fassung Folge 1: Angebot und erste Version am 30.11., Isabel hat in Frame.io kommentiert. Folge 2 & 3 ab Donnerstag 03.12., wenn Folge 1 abgehakt ist. Folge 3 erscheint erst im Januar.",
       "wartet": ""
      },
-     "next": { "titel": "Frame.io-Kommentare in Folge 2 & 3 einarbeiten", "step": "Folge 2 öffnen und den ersten Frame.io-Kommentar umsetzen", "w": 2, "v": 2, "s": "M", "r": 1, "ab": "2026-12-03 00:00:00.000Z" },
+     "next": {
+      "titel": "Frame.io-Kommentare in Folge 2 & 3 einarbeiten",
+      "step": "Folge 2 öffnen und den ersten Frame.io-Kommentar umsetzen",
+      "w": 2,
+      "v": 2,
+      "s": "M",
+      "r": 1,
+      "ab": "2026-12-03 00:00:00.000Z"
+     },
      "aufgaben": [
-      { "titel": "Folge 1 EN: Isabels Kommentare umsetzen", "step": "Frame.io öffnen und Isabels Kommentare zur EN-Fassung von Folge 1 durchgehen", "w": 3, "v": 2, "s": "M", "r": 2, "due": "2026-12-02" }
+      {
+       "titel": "Folge 1 EN: Isabels Kommentare umsetzen",
+       "step": "Frame.io öffnen und Isabels Kommentare zur EN-Fassung von Folge 1 durchgehen",
+       "w": 3,
+       "v": 2,
+       "s": "M",
+       "r": 2,
+       "due": "2026-12-02"
+      }
      ]
     },
     {
@@ -41,7 +71,16 @@
       "wartet": "Feedback Sven, Bestellung Nachtrag",
       "due": "2026-12-03"
      },
-     "next": { "titel": "Bei Sven nach Feedback nachhaken", "step": "Kurze Mail an Sven: Passt die Version vom 27.11.? Kommt die Bestellung für den Nachtrag?", "w": 3, "v": 2, "s": "S", "r": 2, "due": "2026-12-03", "ab": "2026-12-03 00:00:00.000Z" }
+     "next": {
+      "titel": "Bei Sven nach Feedback nachhaken",
+      "step": "Kurze Mail an Sven: Passt die Version vom 27.11.? Kommt die Bestellung für den Nachtrag?",
+      "w": 3,
+      "v": 2,
+      "s": "S",
+      "r": 2,
+      "due": "2026-12-03",
+      "ab": "2026-12-03 00:00:00.000Z"
+     }
     },
     {
      "nr": "A2026031",
@@ -50,7 +89,10 @@
       "stand": "Schnitt läuft. Abgabe 16.12. Rechnungsentwurf RE2026060 (1.500 €) an RSC Kempten in Lexware.",
       "due": "2026-12-16"
      },
-     "next": { "titel": "Doku fertig schneiden", "due": "2026-12-16" }
+     "next": {
+      "titel": "Doku fertig schneiden",
+      "due": "2026-12-16"
+     }
     },
     {
      "nr": "A2026040",
@@ -59,7 +101,16 @@
       "stand": "Angebot A2026040 (3 lange Videos, 8 Trend-Videos) am 25.11. an Ramona Sahmanovic. Noch keine Antwort. Dreh am Dienstag 08.12.",
       "wartet": "Skripte, Bestellung"
      },
-     "next": { "titel": "Bei Ramona nachfragen, ob die Skripte da sind", "step": "Kurze Mail an Ramona: Gibt es die Skripte für den Dreh am 08.12. schon?", "w": 3, "v": 2, "s": "S", "r": 2, "due": "2026-12-04", "ab": "2026-12-04 00:00:00.000Z" }
+     "next": {
+      "titel": "Bei Ramona nachfragen, ob die Skripte da sind",
+      "step": "Kurze Mail an Ramona: Gibt es die Skripte für den Dreh am 08.12. schon?",
+      "w": 3,
+      "v": 2,
+      "s": "S",
+      "r": 2,
+      "due": "2026-12-04",
+      "ab": "2026-12-04 00:00:00.000Z"
+     }
     },
     {
      "nr": "A2026047",
@@ -68,7 +119,10 @@
       "stand": "Vorbesprechung am 25.11.: nur Schnitt, ca. 15 Videos/Monat, STIHL dreht selbst nach Skript, Drehtage etwa alle zwei Monate. Erster Drehtag 20.01. (ca. 8–15 Uhr) mit dir vor Ort. Angebot wird im Januar angepasst.",
       "ruht": true
      },
-     "next": { "titel": "Angebot A2026047 anpassen und schicken", "ab": "2027-01-04 00:00:00.000Z" }
+     "next": {
+      "titel": "Angebot A2026047 anpassen und schicken",
+      "ab": "2027-01-04 00:00:00.000Z"
+     }
     },
     {
      "nr": "A2026050",
@@ -78,7 +132,16 @@
       "wartet": "Antwort Melanie, Bestellnummer",
       "due": ""
      },
-     "next": { "titel": "Antwort von Melanie abwarten", "step": "Prüfen, ob Melanie zur Sprachanpassung und Bestellung geantwortet hat", "w": 1, "v": 2, "s": "S", "r": 1, "due": "", "ab": "2026-12-07 00:00:00.000Z" }
+     "next": {
+      "titel": "Antwort von Melanie abwarten",
+      "step": "Prüfen, ob Melanie zur Sprachanpassung und Bestellung geantwortet hat",
+      "w": 1,
+      "v": 2,
+      "s": "S",
+      "r": 1,
+      "due": "",
+      "ab": "2026-12-07 00:00:00.000Z"
+     }
     },
     {
      "nr": "A2026043",
@@ -87,7 +150,15 @@
       "stand": "Material auf SSD BM_SSD_3. Videoanpassung wird diese Woche überarbeitet, danach geht Material an Claude. Abgabe im neuen Jahr.",
       "due": "2026-12-04"
      },
-     "next": { "titel": "Videoanpassung überarbeiten und an Claude schicken", "step": "SSD BM_SSD_3 anschließen und den aktuellen Schnitt öffnen", "w": 2, "v": 3, "s": "M", "r": 2, "due": "2026-12-04" }
+     "next": {
+      "titel": "Videoanpassung überarbeiten und an Claude schicken",
+      "step": "SSD BM_SSD_3 anschließen und den aktuellen Schnitt öffnen",
+      "w": 2,
+      "v": 3,
+      "s": "M",
+      "r": 2,
+      "due": "2026-12-04"
+     }
     },
     {
      "name": "Doku Jakob Heeß",
@@ -100,7 +171,85 @@
       "wartet": "",
       "due": "2026-12-04"
      },
-     "next": { "titel": "Doku Jakob Heeß finalisieren", "step": "Projekt öffnen und die offenen Stellen im Schnitt markieren", "w": 2, "v": 3, "s": "L", "r": 2, "due": "2026-12-04" }
+     "next": {
+      "titel": "Doku Jakob Heeß finalisieren",
+      "step": "Projekt öffnen und die offenen Stellen im Schnitt markieren",
+      "w": 2,
+      "v": 3,
+      "s": "L",
+      "r": 2,
+      "due": "2026-12-04"
+     }
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03",
+   "projekte": [
+    {
+     "nr": "A2026050",
+     "mt": "qPBiunzx",
+     "set": {
+      "bestellnr": "4400059448",
+      "stand": "Bestellung 4400059448 am 02.12. erhalten (360 € netto, Sprachanpassung Sell-in Film Concept Store, benötigt bis 18.12.). Bestellnummer im Rechnungsentwurf RE2026059 in Lexware ergänzt.",
+      "wartet": "",
+      "due": "2026-12-18"
+     },
+     "next": {
+      "titel": "Rechnung RE2026059 prüfen und verschicken",
+      "step": "Lexware öffnen, RE2026059 prüfen und an invoice@stihl.de schicken",
+      "w": 3,
+      "v": 3,
+      "s": "S",
+      "r": 2,
+      "due": "2026-12-04",
+      "ab": ""
+     }
+    },
+    {
+     "nr": "A2026053",
+     "neu": true,
+     "typ": "kunde",
+     "name": "Language-Paket EN-Fassung AllPro Folge 1",
+     "set": {
+      "nr": "A2026053",
+      "kunde": "STIHL",
+      "phase": 4,
+      "stand": "Angebot am 30.11. an Isabel Rück. EN-Fassung von Folge 1 am 02.12. final geliefert, Isabel hat am 03.12. abgenommen. Lieferdatum für die Rechnung: 02.12.",
+      "wartet": ""
+     },
+     "next": {
+      "titel": "Rechnung in Lexware stellen",
+      "step": "Lexware öffnen und Rechnungsentwurf aus dem Angebot A2026053 anlegen (Lieferdatum 02.12.)",
+      "w": 3,
+      "v": 3,
+      "s": "S",
+      "r": 2,
+      "due": "2026-12-04"
+     }
+    },
+    {
+     "nr": "A2026048",
+     "mt": "6kozHl38",
+     "set": {
+      "stand": "Intro freigegeben (27.11.). EN-Fassung Folge 1 abgenommen (03.12., läuft als A2026053). Arbeit an Folge 2 & 3 ab 03.12. Folge 3 erscheint erst im Januar.",
+      "wartet": ""
+     },
+     "erledigen": [
+      "Folge 1 EN: Isabels Kommentare umsetzen"
+     ]
+    },
+    {
+     "nr": "A2026051",
+     "mt": "lhSvx782",
+     "notiz_add": "Bauchbinde Ines Wotsch: „Change Management | Global Pulse Check Team“ (zu lang: „Change Management“) – Ines, 02.12."
+    },
+    {
+     "nr": "A2026039",
+     "mt": "3uAqAAW9",
+     "set": {
+      "stand": "Rohschnitt Aufnahme 2 mit Selina Stihl am 01.12. an Axel Klumpp. Feedback in Frame.io: Axel (01.12., 3 Kommentare), Axel und eine weitere Person (02.12., 5 Kommentare), Hien (02.12., 4 Kommentare). Rechnung (3.260 € netto auf Bestellung 4400049173) an invoice@stihl.de erst nach Abnahme."
+     }
     }
    ]
   }
